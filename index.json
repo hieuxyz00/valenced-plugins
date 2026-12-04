@@ -9,13 +9,26 @@
       "author": "hieuxyz <994819569795485747> (https://github.com/hieuxyz00 \"GitHub\")",
       "icon": "ChatDotsIcon",
       "channels": {
-        "latest": "1.0.0"
+        "latest": "1.0.1"
       },
       "versions": {
         "1.0.0": {
           "url": "https://hieuxyz00.github.io/valenced-plugins/pool/hieuxyz.double-tap-to-reply@1.0.0.zip",
           "sha256": "cf9c3ae3163e38b9cf8a1d0b696b5b2bc982ca17341f40cf9923c6e70e87c8b4",
           "size": 3241,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            }
+          }
+        },
+        "1.0.1": {
+          "url": "https://hieuxyz00.github.io/valenced-plugins/pool/hieuxyz.double-tap-to-reply@1.0.1.zip",
+          "sha256": "275cc0b997799174ecae6dc9b1fc5062bde154f2887cd7b9bcf4a39524427374",
+          "size": 1384,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
