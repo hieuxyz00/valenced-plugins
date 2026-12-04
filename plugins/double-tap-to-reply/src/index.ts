@@ -10,6 +10,6 @@ export default plugin<{ jsonStorage: DoubleTapSettings }>({
 	},
 	SettingsComponent,
 	start({ cleanup, jsonStorage }) {
-		cleanup(patchDoubleTapToReply(jsonStorage))
+		patchDoubleTapToReply(jsonStorage, cleanup)
 	},
 })

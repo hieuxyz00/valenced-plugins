@@ -1,102 +1,46 @@
-import { Page } from '@valenced/components'
+import Page from '@valenced/components/Page'
+import TableRowAssetIcon from '@valenced/components/TableRowAssetIcon'
 import { Design } from '@valenced/discord/design'
-import { useState } from 'react'
-import { ScrollView, StyleSheet } from 'react-native'
-import { useSharedThemeTokens } from '../../../shared/theme'
+import { ScrollView } from 'react-native'
 import { DEFAULT_SETTINGS } from './types'
 import type { PluginSettingsComponent } from '@valenced/plugins/types'
 import type { ComponentProps } from 'react'
-import type { DoubleTapSettings, OwnMessageAction } from './types'
+import type { DoubleTapSettings } from './types'
 
 type SettingsProps = ComponentProps<
 	PluginSettingsComponent<{ jsonStorage: DoubleTapSettings }>
 >
 
-const { TableRadioGroup, TableRadioRow, TableRowGroup, TableSwitchRow, Text } =
-	Design
-const PageComponent = Page
-const ScrollViewComponent = ScrollView
-
-export default function SettingsComponent({ api }: SettingsProps) {
-	const storage = api.jsonStorage
-	const raw =
-		typeof storage?.use === 'function' ? storage.use() : storage?.cache
-	const themeTokens = useSharedThemeTokens()
-
-	const [local, setLocal] = useState<DoubleTapSettings>(() => ({
-		...DEFAULT_SETTINGS,
-		...(raw ?? {}),
-	}))
-
-	const settings: DoubleTapSettings = {
-		...DEFAULT_SETTINGS,
-		...local,
-		...(raw ?? {}),
-	}
-
-	const update = (patch: Partial<DoubleTapSettings>) => {
-		const next = { ...settings, ...patch }
-		setLocal(next)
-		if (typeof storage?.set === 'function') {
-			void storage.set(patch)
-		}
-	}
+export default function SettingsComponent({
+	api: { jsonStorage: storage },
+}: SettingsProps) {
+	const { Stack, TableRow, TableRowGroup, TableSwitchRow } = Design
+	const settings = storage.use() ?? DEFAULT_SETTINGS
 
 	return (
-		<PageComponent>
-			<ScrollViewComponent
+		<Page>
+			<ScrollView
 				showsVerticalScrollIndicator={false}
-				contentContainerStyle={styles.container}
+				contentContainerStyle={{ paddingBottom: 24 }}
 			>
-				<Text
-					variant="heading-sm/bold"
-					style={[styles.sectionTitle, { color: themeTokens.textHeader }]}
-				>
-					General
-				</Text>
-				<TableRowGroup>
-					<TableSwitchRow
-						label="Enable Double Tap to Reply"
-						subLabel="Double-tap any message in chat to initiate a reply"
-						value={settings.enabled}
-						onValueChange={v => update({ enabled: v })}
-					/>
-					<TableSwitchRow
-						label="Tap Timing Fallback"
-						subLabel="Detect rapid double taps manually if native double-tap does not fire"
-						value={settings.tapFallback}
-						onValueChange={v => update({ tapFallback: v })}
-					/>
-				</TableRowGroup>
-
-				<TableRadioGroup<OwnMessageAction>
-					title="Own Message Action"
-					value={settings.ownMessageAction}
-					onChange={(v: OwnMessageAction) => update({ ownMessageAction: v })}
-				>
-					<TableRadioRow
-						label="Reply"
-						subLabel="Always reply when double-tapping your own messages"
-						value="reply"
-					/>
-					<TableRadioRow
-						label="Edit"
-						subLabel="Start editing when double-tapping your own messages"
-						value="edit"
-					/>
-				</TableRadioGroup>
-			</ScrollViewComponent>
-		</PageComponent>
+				<Stack spacing={24}>
+					<TableRowGroup>
+						<TableRow
+							label="Double-tap behavior"
+							subLabel="While enabled, this plugin replaces Discord's built-in double-tap to react with reply or edit. Disable the plugin to restore double-tap reactions."
+							icon={<TableRowAssetIcon name="CircleInformationIcon" />}
+						/>
+					</TableRowGroup>
+					<TableRowGroup>
+						<TableSwitchRow
+							label="Edit Own Messages"
+							subLabel="Edit your own messages on double-tap instead of replying"
+							value={settings.editOwnMessages}
+							onValueChange={edit => storage.set({ editOwnMessages: edit })}
+						/>
+					</TableRowGroup>
+				</Stack>
+			</ScrollView>
+		</Page>
 	)
 }
-
-const styles = StyleSheet.create({
-	container: {
-		padding: 16,
-		paddingBottom: 40,
-	},
-	sectionTitle: {
-		marginTop: 12,
-		marginBottom: 8,
-	},
-})
