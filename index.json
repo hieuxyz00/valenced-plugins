@@ -3,6 +3,30 @@
   "name": "hieuxyz's Plugins",
   "description": "Custom plugins for Valenced Discord by hieuxyz.",
   "plugins": {
+    "hieuxyz.display-name-fonts": {
+      "name": "Display Name Fonts",
+      "description": "Fixes Discord Display Name Styles fonts on patched Android builds by providing the Play Asset Delivery font pack.",
+      "author": "hieuxyz <994819569795485747> (https://github.com/hieuxyz00 \"GitHub\")",
+      "icon": "TextIcon",
+      "channels": {
+        "latest": "1.0.0"
+      },
+      "versions": {
+        "1.0.0": {
+          "url": "https://hieuxyz00.github.io/valenced-plugins/pool/hieuxyz.display-name-fonts@1.0.0.zip",
+          "sha256": "90d0002dd60c1567090d3d4b6bf4e14b5485a84dc2148a546afa53763e7eaa0b",
+          "size": 14816,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": ">=358.15"
+            }
+          }
+        }
+      }
+    },
     "hieuxyz.double-tap-to-reply": {
       "name": "Double Tap to Reply",
       "description": "Double-tap any message in chat to quickly reply to it.",
