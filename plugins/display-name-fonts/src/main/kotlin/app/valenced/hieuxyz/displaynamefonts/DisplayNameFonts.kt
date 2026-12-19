@@ -87,13 +87,14 @@ val displayNameFonts = plugin {
         if (startedLate) {
             requireReload()
         }
-        val resolveFontFile = dexFinder.findClass {
-            matcher { usingEqStrings("Sakura-Normal", "Jellybean-Normal", "fonts/") }
-        }?.declaredMethods?.singleOrNull {
-            it.returnType == File::class.java &&
-                it.parameterTypes.size == 2 &&
-                it.parameterTypes[0] == String::class.java &&
-                it.parameterTypes[1] == Boolean::class.javaPrimitiveType
+        val resolveFontFile = dexFinder.findMethod {
+            matcher {
+                declaredClass {
+                    usingEqStrings("Sakura-Normal", "Jellybean-Normal", "fonts/")
+                }
+                paramTypes(String::class.java.name, Boolean::class.javaPrimitiveType!!.name)
+                returnType(File::class.java.name)
+            }
         }
 
         val resolveReactTypeface = dexFinder.findMethod {
