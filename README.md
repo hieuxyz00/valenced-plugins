@@ -16,6 +16,8 @@ https://hieuxyz00.github.io/valenced-plugins/index.json
 
 | Plugin | ID | Description |
 |---|---|---|
+| **Display Name Fonts** | `hieuxyz.display-name-fonts` | Fixes Discord Display Name Styles fonts on patched Android builds by providing the Play Asset Delivery font pack. |
+| **Double Tap to Reply** | `hieuxyz.double-tap-to-reply` | Double-tap any message in chat to quickly reply to it. |
 | **Expand Replies** | `hieuxyz.expand-replies` | Expand truncated message references and replies in chat to show full content. |
 | **Export Messages** | `hieuxyz.export-messages` | Export Discord messages and channel history to HTML, JSON, or text. |
 | **Hieuxyz Lib** | `hieuxyz.lib` | Shared component library and utilities for hieuxyz plugins. |
