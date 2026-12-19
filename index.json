@@ -9,13 +9,26 @@
       "author": "hieuxyz <994819569795485747> (https://github.com/hieuxyz00 \"GitHub\")",
       "icon": "TextIcon",
       "channels": {
-        "latest": "1.0.0"
+        "latest": "1.0.1"
       },
       "versions": {
         "1.0.0": {
           "url": "https://hieuxyz00.github.io/valenced-plugins/pool/hieuxyz.display-name-fonts@1.0.0.zip",
           "sha256": "90d0002dd60c1567090d3d4b6bf4e14b5485a84dc2148a546afa53763e7eaa0b",
           "size": 14816,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": ">=358.15"
+            }
+          }
+        },
+        "1.0.1": {
+          "url": "https://hieuxyz00.github.io/valenced-plugins/pool/hieuxyz.display-name-fonts@1.0.1.zip",
+          "sha256": "926d80b2f8502f27fd19488806ae52d71d2e113ed7e8234070148ba249be9136",
+          "size": 14591,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
