@@ -1,11 +1,28 @@
+import { ActionSheetActionCreators } from '@valenced/discord/actions'
 import { Stores } from '@valenced/discord/flux'
 import { lookupModule } from '@valenced/modules/finders'
 import { withProps } from '@valenced/modules/finders/filters'
+import { callNativeMethodSync } from '@valenced/modules/native'
 import React, { useSyncExternalStore } from 'react'
+import { Platform } from 'react-native'
+
+declare module '@valenced/modules/native' {
+	interface NativeMethods {
+		'hieuxyz.server-discovery.setBackIntercept': [[enabled: boolean], null]
+	}
+}
 
 let active = false
+let previewOpen = false
 const listeners = new Set<() => void>()
 let resetTrackingState: (() => void) | undefined
+
+export function setNativeBackIntercept(enabled: boolean): void {
+	if (Platform.OS !== 'android') return
+	try {
+		callNativeMethodSync('hieuxyz.server-discovery.setBackIntercept', [enabled])
+	} catch {}
+}
 
 function notifyListeners(): void {
 	for (const listener of listeners) {
@@ -37,13 +54,38 @@ export const DiscoveryState = {
 	get isActive(): boolean {
 		return active
 	},
+	get isPreviewOpen(): boolean {
+		return previewOpen
+	},
+	setPreviewOpen(nextOpen: boolean): void {
+		previewOpen = nextOpen
+	},
 	setActive(nextActive: boolean): void {
 		if (active === nextActive) return
 		active = nextActive
+		if (!nextActive) {
+			previewOpen = false
+		}
+		setNativeBackIntercept(nextActive)
 		if (nextActive && resetTrackingState) {
 			resetTrackingState()
 		}
 		notifyListeners()
+	},
+	handleBackPress(): boolean {
+		if (previewOpen) {
+			try {
+				ActionSheetActionCreators.hideActionSheet('server-discovery-preview')
+			} catch {}
+			previewOpen = false
+			return true
+		}
+		if (active) {
+			DiscoveryState.setActive(false)
+			DiscoveryState.openDrawer()
+			return true
+		}
+		return false
 	},
 	subscribe(listener: () => void): () => void {
 		listeners.add(listener)

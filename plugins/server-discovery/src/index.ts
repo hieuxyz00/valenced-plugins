@@ -1,9 +1,15 @@
+import { registerJSMethod } from '@valenced/modules/native'
+import { Platform } from 'react-native'
 import { fetchDiscoveryCategories } from './api/discoveryApi'
 import { patchDiscoveryView } from './patches/discoveryViewPatch'
 import { patchGuildsBar } from './patches/guildsBarPatch'
 import { patchSettingsDiscovery } from './patches/settingsPatch'
 import SettingsComponent from './settings'
-import { initGuildChangeListener } from './state/discoveryState'
+import {
+	DiscoveryState,
+	initGuildChangeListener,
+	setNativeBackIntercept,
+} from './state/discoveryState'
 import { DefaultSettings } from './types'
 import { resetThemeOverrides, setThemeOverrides } from './utils/theme'
 import type { Settings } from './types'
@@ -33,6 +39,17 @@ export default plugin<{ jsonStorage: Settings }>({
 			void fetchDiscoveryCategories()
 		} catch (err) {
 			plugin.reportError(err)
+		}
+
+		if (Platform.OS === 'android') {
+			try {
+				registerJSMethod('hieuxyz.server-discovery.onBack', () =>
+					DiscoveryState.handleBackPress(),
+				)
+			} catch {}
+			cleanup(() => {
+				setNativeBackIntercept(false)
+			})
 		}
 
 		try {

@@ -3,6 +3,7 @@ import { lookupGeneratedIconComponent } from '@valenced/utils/discord'
 import { useEffect, useState } from 'react'
 import { Dimensions, Image, ScrollView, StyleSheet, View } from 'react-native'
 import { fetchGuildPreview } from '../api/discoveryApi'
+import { DiscoveryState } from '../state/discoveryState'
 import {
 	formatCount,
 	getFeatureLabel,
@@ -44,6 +45,13 @@ export function ServerPreviewContent({
 	const ShieldIcon = getShieldIcon()
 
 	const [preview, setPreview] = useState<GuildPreview | null>(null)
+
+	useEffect(() => {
+		DiscoveryState.setPreviewOpen(true)
+		return () => {
+			DiscoveryState.setPreviewOpen(false)
+		}
+	}, [])
 
 	useEffect(() => {
 		let isMounted = true

@@ -4,7 +4,7 @@
 	"name": "Server Discovery",
 	"description": "Browse, search, preview, and join discoverable Discord servers directly on mobile.",
 	"author": "hieuxyz <994819569795485747> (https://github.com/hieuxyz00 \"GitHub\")",
-	"version": "1.0.4",
+	"version": "1.0.5",
 	"icon": "CompassIcon",
 	"dependencies": {
 		"valenced.api": { "version": ">=1 <2" },
@@ -15,6 +15,10 @@
 		}
 	},
 	"dist": {
-		"script": "index.js"
+		"script": "index.js",
+		"android": {
+			"path": "plugin.jar",
+			"class": "app.valenced.hieuxyz.serverdiscovery.ServerDiscoveryPlugin"
+		}
 	}
 }

@@ -2,7 +2,7 @@ import { TableRowAssetIcon } from '@valenced/components'
 import { Design } from '@valenced/discord/design'
 import { useEffect } from 'react'
 import * as ReactNative from 'react-native'
-import { DiscoveryState } from '../state/discoveryState'
+import { DiscoveryState, setNativeBackIntercept } from '../state/discoveryState'
 import { DefaultSettings } from '../types'
 import { useSafeArea } from '../utils/safeArea'
 import { useThemeTokens } from '../utils/theme'
@@ -31,27 +31,20 @@ export function ServerDiscoveryTab({ storage }: ServerDiscoveryTabProps) {
 	const settings = (cached as Settings | undefined) ?? DefaultSettings
 
 	useEffect(() => {
-		if (BackHandler?.addEventListener) {
-			const handler = () => {
-				if (DiscoveryState.isActive) {
-					DiscoveryState.setActive(false)
-					DiscoveryState.openDrawer()
-					return true
+		setNativeBackIntercept(true)
+		const handler = () => DiscoveryState.handleBackPress()
+		const subscription = BackHandler?.addEventListener?.(
+			'hardwareBackPress',
+			handler,
+		)
+		return () => {
+			setNativeBackIntercept(false)
+			subscription?.remove?.()
+			;(
+				BackHandler as unknown as {
+					removeEventListener?: (evt: string, cb: () => boolean) => void
 				}
-				return false
-			}
-			const subscription = BackHandler.addEventListener(
-				'hardwareBackPress',
-				handler,
-			)
-			return () => {
-				subscription?.remove?.()
-				;(
-					BackHandler as unknown as {
-						removeEventListener?: (evt: string, cb: () => boolean) => void
-					}
-				)?.removeEventListener?.('hardwareBackPress', handler)
-			}
+			)?.removeEventListener?.('hardwareBackPress', handler)
 		}
 	}, [])
 
