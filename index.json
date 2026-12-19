@@ -392,7 +392,7 @@
       "author": "hieuxyz <994819569795485747> (https://github.com/hieuxyz00 \"GitHub\")",
       "icon": "CompassIcon",
       "channels": {
-        "latest": "1.0.4"
+        "latest": "1.0.5"
       },
       "versions": {
         "1.0.0": {
@@ -475,6 +475,23 @@
           "url": "https://hieuxyz00.github.io/valenced-plugins/pool/hieuxyz.server-discovery@1.0.4.zip",
           "sha256": "622a549dbc02769e795af93241ceae5d3492acc65374a30e08b9bd8447930fa8",
           "size": 14990,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            },
+            "valenced.api.themes": {
+              "version": "*",
+              "optional": true
+            }
+          }
+        },
+        "1.0.5": {
+          "url": "https://hieuxyz00.github.io/valenced-plugins/pool/hieuxyz.server-discovery@1.0.5.zip",
+          "sha256": "2355cb3cb41ae1f331727bb02b11a10351bbf2ece37f425394c4c27458958d83",
+          "size": 21970,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
