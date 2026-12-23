@@ -604,7 +604,7 @@
       "author": "hieuxyz <994819569795485747> (https://github.com/hieuxyz00 \"GitHub\")",
       "icon": "TranslateIcon",
       "channels": {
-        "latest": "1.0.3"
+        "latest": "1.0.4"
       },
       "versions": {
         "1.0.0": {
@@ -659,6 +659,22 @@
           "url": "https://hieuxyz00.github.io/valenced-plugins/pool/hieuxyz.translator@1.0.3.zip",
           "sha256": "d52951db5b6340c760c797733bbd38be1c1fe572dc2b4704e41561b70ced4e81",
           "size": 11515,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            },
+            "hieuxyz.lib": {
+              "version": ">=1 <2"
+            }
+          }
+        },
+        "1.0.4": {
+          "url": "https://hieuxyz00.github.io/valenced-plugins/pool/hieuxyz.translator@1.0.4.zip",
+          "sha256": "f4b40adf3bb75d4172270f990a8da635e4f6b8e81c46db2693b03922dc19f902",
+          "size": 11537,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
