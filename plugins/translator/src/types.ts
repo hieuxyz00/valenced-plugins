@@ -17,6 +17,7 @@ export interface Settings {
 	sendTargetLang: string
 	autoTranslateSend: boolean
 	autoTranslateRev: boolean
+	replaceOriginal: boolean
 	chatButtonEnabled: boolean
 	chatButtonPosition: 'left' | 'right'
 	revChannels: string[]
@@ -32,6 +33,7 @@ export const DefaultSettings: Readonly<Settings> = {
 	sendTargetLang: 'en',
 	autoTranslateSend: false,
 	autoTranslateRev: false,
+	replaceOriginal: false,
 	chatButtonEnabled: true,
 	chatButtonPosition: 'right',
 	revChannels: [],

@@ -143,7 +143,7 @@ export function getProviderName(provider: string): string {
 /** Format translation result into a Discord message markdown string. */
 export function formatTranslationResult(
 	result: TranslationResult,
-	provider: TranslationProvider,
+	_provider: TranslationProvider,
 	source: string,
 	target: string,
 ): string {
@@ -154,5 +154,5 @@ export function formatTranslationResult(
 				: 'Auto-detect'
 			: getLanguageName(source)
 
-	return `🌐 **Translator** (${getProviderName(provider)})\n${from} ➜ ${getLanguageName(target)}\n${result.text}`
+	return `${from} ➜ ${getLanguageName(target)}\n${result.text}`
 }

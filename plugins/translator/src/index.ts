@@ -117,78 +117,72 @@ function cloneMessage(
 	return clone
 }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+	return typeof value === 'object' && value !== null && !Array.isArray(value)
+}
+
+async function translateField(
+	value: unknown,
+	provider: TranslationProvider,
+	source: string,
+	target: string,
+): Promise<unknown> {
+	if (typeof value !== 'string' || !value.trim()) return value
+	try {
+		const res = await translateText(provider, value, source, target)
+		return res.text
+	} catch {
+		return value
+	}
+}
+
 async function translateEmbed(
 	embed: Record<string, unknown>,
 	provider: TranslationProvider,
 	source: string,
 	target: string,
 ): Promise<Record<string, unknown>> {
-	const cloned = JSON.parse(JSON.stringify(embed)) as Record<string, unknown>
-	if (typeof cloned.title === 'string' && cloned.title.trim()) {
-		try {
-			const res = await translateText(provider, cloned.title, source, target)
-			cloned.title = res.text
-		} catch {}
-	}
-	if (typeof cloned.description === 'string' && cloned.description.trim()) {
-		try {
-			const res = await translateText(
-				provider,
-				cloned.description,
-				source,
-				target,
-			)
-			cloned.description = res.text
-		} catch {}
-	}
-	if (Array.isArray(cloned.fields)) {
-		for (const field of cloned.fields as Array<Record<string, unknown>>) {
-			if (typeof field.name === 'string' && field.name.trim()) {
-				try {
-					const res = await translateText(provider, field.name, source, target)
-					field.name = res.text
-				} catch {}
-			}
-			if (typeof field.value === 'string' && field.value.trim()) {
-				try {
-					const res = await translateText(provider, field.value, source, target)
-					field.value = res.text
-				} catch {}
-			}
+	const cloned: Record<string, unknown> = { ...embed }
+	for (const key of ['rawTitle', 'title', 'rawDescription', 'description']) {
+		if (typeof cloned[key] === 'string') {
+			cloned[key] = await translateField(cloned[key], provider, source, target)
 		}
 	}
-	if (
-		cloned.footer &&
-		typeof cloned.footer === 'object' &&
-		typeof (cloned.footer as Record<string, unknown>).text === 'string'
-	) {
-		const footer = cloned.footer as Record<string, unknown>
-		try {
-			const res = await translateText(
-				provider,
-				footer.text as string,
-				source,
-				target,
-			)
-			footer.text = res.text
-		} catch {}
+
+	if (Array.isArray(cloned.fields)) {
+		cloned.fields = await Promise.all(
+			cloned.fields.map(async rawField => {
+				if (!isRecord(rawField)) return rawField
+				const field: Record<string, unknown> = { ...rawField }
+				for (const key of ['rawName', 'name', 'rawValue', 'value']) {
+					if (typeof field[key] === 'string') {
+						field[key] = await translateField(
+							field[key],
+							provider,
+							source,
+							target,
+						)
+					}
+				}
+				return field
+			}),
+		)
 	}
-	if (
-		cloned.author &&
-		typeof cloned.author === 'object' &&
-		typeof (cloned.author as Record<string, unknown>).name === 'string'
-	) {
-		const author = cloned.author as Record<string, unknown>
-		try {
-			const res = await translateText(
-				provider,
-				author.name as string,
-				source,
-				target,
-			)
-			author.name = res.text
-		} catch {}
+
+	if (isRecord(cloned.footer) && typeof cloned.footer.text === 'string') {
+		cloned.footer = {
+			...cloned.footer,
+			text: await translateField(cloned.footer.text, provider, source, target),
+		}
 	}
+
+	if (isRecord(cloned.author) && typeof cloned.author.name === 'string') {
+		cloned.author = {
+			...cloned.author,
+			name: await translateField(cloned.author.name, provider, source, target),
+		}
+	}
+
 	return cloned
 }
 
@@ -198,63 +192,65 @@ async function translateComponentTree(
 	source: string,
 	target: string,
 ): Promise<Record<string, unknown>> {
-	const cloned = JSON.parse(JSON.stringify(component)) as Record<
-		string,
-		unknown
-	>
-	if (typeof cloned.label === 'string' && cloned.label.trim()) {
-		try {
-			const res = await translateText(provider, cloned.label, source, target)
-			cloned.label = res.text
-		} catch {}
+	const cloned: Record<string, unknown> = { ...component }
+	for (const key of ['label', 'placeholder', 'content', 'description']) {
+		if (typeof cloned[key] === 'string') {
+			cloned[key] = await translateField(cloned[key], provider, source, target)
+		}
 	}
-	if (typeof cloned.placeholder === 'string' && cloned.placeholder.trim()) {
-		try {
-			const res = await translateText(
-				provider,
-				cloned.placeholder,
-				source,
-				target,
-			)
-			cloned.placeholder = res.text
-		} catch {}
-	}
-	if (typeof cloned.content === 'string' && cloned.content.trim()) {
-		try {
-			const res = await translateText(provider, cloned.content, source, target)
-			cloned.content = res.text
-		} catch {}
-	}
-	if (Array.isArray(cloned.options)) {
-		for (const opt of cloned.options as Array<Record<string, unknown>>) {
-			if (typeof opt.label === 'string' && opt.label.trim()) {
-				try {
-					const res = await translateText(provider, opt.label, source, target)
-					opt.label = res.text
-				} catch {}
-			}
-			if (typeof opt.description === 'string' && opt.description.trim()) {
-				try {
-					const res = await translateText(
+
+	if (Array.isArray(cloned.items)) {
+		cloned.items = await Promise.all(
+			cloned.items.map(async rawItem => {
+				if (!isRecord(rawItem)) return rawItem
+				const item: Record<string, unknown> = { ...rawItem }
+				if (typeof item.description === 'string') {
+					item.description = await translateField(
+						item.description,
 						provider,
-						opt.description,
 						source,
 						target,
 					)
-					opt.description = res.text
-				} catch {}
-			}
-		}
+				}
+				return item
+			}),
+		)
 	}
+
+	if (Array.isArray(cloned.options)) {
+		cloned.options = await Promise.all(
+			cloned.options.map(async rawOpt => {
+				if (!isRecord(rawOpt)) return rawOpt
+				const opt: Record<string, unknown> = { ...rawOpt }
+				for (const key of ['label', 'description']) {
+					if (typeof opt[key] === 'string') {
+						opt[key] = await translateField(opt[key], provider, source, target)
+					}
+				}
+				return opt
+			}),
+		)
+	}
+
+	if (isRecord(cloned.accessory)) {
+		cloned.accessory = await translateComponentTree(
+			cloned.accessory,
+			provider,
+			source,
+			target,
+		)
+	}
+
 	if (Array.isArray(cloned.components)) {
-		const children: unknown[] = []
-		for (const child of cloned.components as Array<Record<string, unknown>>) {
-			children.push(
-				await translateComponentTree(child, provider, source, target),
-			)
-		}
-		cloned.components = children
+		cloned.components = await Promise.all(
+			cloned.components.map(child =>
+				isRecord(child)
+					? translateComponentTree(child, provider, source, target)
+					: child,
+			),
+		)
 	}
+
 	return cloned
 }
 
@@ -361,21 +357,16 @@ export async function translateMessage(
 				source,
 				target,
 			)
-			updatedContent = `${originalContent}\n\n${formatted}`
+			updatedContent = current.replaceOriginal
+				? formatted
+				: `${originalContent}\n\n${formatted}`
 		}
 
 		let translatedEmbeds: unknown[] | undefined
 		if (hasEmbeds && Array.isArray(rawEmbeds)) {
 			translatedEmbeds = await Promise.all(
 				rawEmbeds.map(e =>
-					typeof e === 'object' && e !== null
-						? translateEmbed(
-								e as Record<string, unknown>,
-								provider,
-								source,
-								target,
-							)
-						: e,
+					isRecord(e) ? translateEmbed(e, provider, source, target) : e,
 				),
 			)
 		}
@@ -384,14 +375,7 @@ export async function translateMessage(
 		if (hasComponents && Array.isArray(rawComponents)) {
 			translatedComponents = await Promise.all(
 				rawComponents.map(c =>
-					typeof c === 'object' && c !== null
-						? translateComponentTree(
-								c as Record<string, unknown>,
-								provider,
-								source,
-								target,
-							)
-						: c,
+					isRecord(c) ? translateComponentTree(c, provider, source, target) : c,
 				),
 			)
 		}
@@ -400,11 +384,9 @@ export async function translateMessage(
 			originalMessages.set(message.id, {
 				channelId,
 				originalContent,
-				originalEmbeds: rawEmbeds
-					? (JSON.parse(JSON.stringify(rawEmbeds)) as unknown[])
-					: undefined,
-				originalComponents: rawComponents
-					? (JSON.parse(JSON.stringify(rawComponents)) as unknown[])
+				originalEmbeds: Array.isArray(rawEmbeds) ? [...rawEmbeds] : undefined,
+				originalComponents: Array.isArray(rawComponents)
+					? [...rawComponents]
 					: undefined,
 			})
 		}

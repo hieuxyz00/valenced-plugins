@@ -101,6 +101,8 @@ export default function SettingsComponent({
 		settings.autoTranslateSend ?? DefaultSettings.autoTranslateSend
 	const autoTranslateRev =
 		settings.autoTranslateRev ?? DefaultSettings.autoTranslateRev
+	const replaceOriginal =
+		settings.replaceOriginal ?? DefaultSettings.replaceOriginal
 	const chatButtonEnabled =
 		settings.chatButtonEnabled ?? DefaultSettings.chatButtonEnabled
 	const chatButtonPosition =
@@ -209,6 +211,14 @@ export default function SettingsComponent({
 							value={autoTranslateRev}
 							onValueChange={(val: boolean) => {
 								void storage.set({ autoTranslateRev: val })
+							}}
+						/>
+						<TableSwitchRow
+							label="Replace original content"
+							subLabel="Hide original message text when translated"
+							value={replaceOriginal}
+							onValueChange={(val: boolean) => {
+								void storage.set({ replaceOriginal: val })
 							}}
 						/>
 					</TableRowGroup>
