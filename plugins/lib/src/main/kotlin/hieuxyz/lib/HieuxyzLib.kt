@@ -151,6 +151,35 @@ val hieuxyzLib = plugin {
 			input.bufferedReader(Charsets.UTF_8).use { it.readText() }
 		}
 
+		registerNativeAsyncMethod("hieuxyz.lib.pickBinaryViaSaf") { rawArgs ->
+			val args = rawArgs.asDelegate()
+			val mimeType: String by args.string()
+			val extraMimes = (rawArgs.getOrNull(1) as? List<*>)
+				?.mapNotNull { it as? String }
+				?.filter { it.isNotBlank() }
+				?.toTypedArray()
+
+			val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+				addCategory(Intent.CATEGORY_OPENABLE)
+				type = mimeType
+				if (!extraMimes.isNullOrEmpty()) {
+					putExtra(Intent.EXTRA_MIME_TYPES, extraMimes)
+				}
+			}
+
+			val selection = launchSafPicker(SAF_PICK_REQUEST_CODE, intent)
+				?: return@registerNativeAsyncMethod null
+
+			val (activity, uri) = selection
+			val input = checkNotNull(
+				activity.contentResolver.openInputStream(uri),
+			) {
+				"Unable to open selected file"
+			}
+			val bytes = input.use { it.readBytes() }
+			Base64.encodeToString(bytes, Base64.NO_WRAP)
+		}
+
 		registerNativeMethod("hieuxyz.lib.readFileBase64") { rawArgs ->
 			val args = rawArgs.asDelegate()
 			val path: String by args.string()

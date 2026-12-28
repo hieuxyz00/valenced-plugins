@@ -52,6 +52,23 @@ export async function pickViaSaf(mimeType = '*/*'): Promise<string | null> {
 	}
 }
 
+export async function pickBinaryViaSaf(
+	mimeType = '*/*',
+	extraMimeTypes: string[] = [],
+): Promise<string | null> {
+	if (Platform.OS !== 'android') {
+		return null
+	}
+	try {
+		return await callNativeMethod('hieuxyz.lib.pickBinaryViaSaf', [
+			mimeType,
+			extraMimeTypes,
+		])
+	} catch {
+		return null
+	}
+}
+
 export async function readFileBase64(path: string): Promise<string | null> {
 	if (Platform.OS !== 'android') {
 		return null
@@ -88,6 +105,10 @@ declare module '@valenced/modules/native' {
 			boolean,
 		]
 		'hieuxyz.lib.pickViaSaf': [[mimeType: string], string | null]
+		'hieuxyz.lib.pickBinaryViaSaf': [
+			[mimeType: string, extraMimeTypes: string[]],
+			string | null,
+		]
 		'hieuxyz.lib.readFileBase64': [[path: string], string | null]
 		'hieuxyz.lib.writeFileBase64': [[path: string, base64: string], boolean]
 	}
