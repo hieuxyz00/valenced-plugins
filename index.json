@@ -9,7 +9,7 @@
       "author": "hieuxyz <994819569795485747> (https://github.com/hieuxyz00 \"GitHub\")",
       "icon": "TextIcon",
       "channels": {
-        "latest": "1.0.1"
+        "latest": "1.0.2"
       },
       "versions": {
         "1.0.0": {
@@ -35,6 +35,23 @@
             },
             "discord": {
               "version": ">=358.15"
+            }
+          }
+        },
+        "1.0.2": {
+          "url": "https://hieuxyz00.github.io/valenced-plugins/pool/hieuxyz.display-name-fonts@1.0.2.zip",
+          "sha256": "61e427f0bad53242b0ef63641e6acd27156c5e4486689d7ae9bc7d19772035ff",
+          "size": 31580,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": ">=358.15"
+            },
+            "hieuxyz.lib": {
+              "version": ">=1.0.7 <2",
+              "optional": true
             }
           }
         }
@@ -182,7 +199,7 @@
       "author": "hieuxyz <994819569795485747> (https://github.com/hieuxyz00 \"GitHub\")",
       "icon": "WrenchIcon",
       "channels": {
-        "latest": "1.0.6"
+        "latest": "1.0.7"
       },
       "versions": {
         "1.0.0": {
@@ -267,6 +284,19 @@
           "url": "https://hieuxyz00.github.io/valenced-plugins/pool/hieuxyz.lib@1.0.6.zip",
           "sha256": "ab5d9313b9155c609d2ebd2ce842eec92a19fd269f72d4273d6bc107e121c824",
           "size": 24490,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            }
+          }
+        },
+        "1.0.7": {
+          "url": "https://hieuxyz00.github.io/valenced-plugins/pool/hieuxyz.lib@1.0.7.zip",
+          "sha256": "31bd40f4ba5310f89a704adac14d704426d5effe378aa556f3500a7b042b063c",
+          "size": 26291,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
