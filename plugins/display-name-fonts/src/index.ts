@@ -1,1 +1,6 @@
-export default plugin({})
+import SettingsComponent from './settings'
+
+export default plugin({
+	SettingsComponent,
+	start() {},
+})
